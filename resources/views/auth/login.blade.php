@@ -17,10 +17,8 @@
     {{-- ===== Navbar ===== --}}
     <nav class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg text-base font-bold text-white"
-                 style="background: #0A3656;">
-                ⚡
-            </div>
+            <img src="{{ asset('images/logo.png') }}" alt="Logo Priangan Kilat Express"
+                 class="h-9 w-14 object-contain">
             <span class="text-sm font-bold text-slate-800">Priangan Kilat Express</span>
         </div>
         <a href="{{ url('/') }}" class="text-sm text-slate-500 hover:text-slate-700 transition">

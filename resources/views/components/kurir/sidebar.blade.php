@@ -1,6 +1,7 @@
 <aside class="fixed inset-y-0 left-0 z-40 flex h-screen w-[250px] flex-col bg-[#0A3656] px-4 py-6 text-white shadow-xl">
     <div class="mb-8 flex items-center gap-3 px-2">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2F546F] text-xl font-bold">⚡</div>
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Priangan Kilat Express"
+             class="h-10 w-16 shrink-0 object-contain">
         <div>
             <h1 class="text-sm font-extrabold tracking-wide">PRIANGAN KILAT</h1>
             <p class="text-xs text-blue-200">AREA KURIR</p>

@@ -19,9 +19,8 @@
             <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3.5">
                 {{-- Logo --}}
                 <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A3656] text-xl font-bold text-white shadow-sm transition group-hover:scale-105">
-                        ⚡
-                    </div>
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Priangan Kilat Express"
+                         class="h-10 w-16 object-contain transition group-hover:scale-105">
                     <div>
                         <span class="text-base font-extrabold tracking-tight text-[#0A3656]">Priangan Kilat Express</span>
                     </div>
@@ -286,9 +285,8 @@
         {{-- ===== SECTION TENTANG KAMI ===== --}}
         <section id="tentang-kami" class="py-16 bg-slate-100/70 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-4xl text-center">
-                <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A3656] text-white text-xl font-bold mb-4 shadow">
-                    ⚡
-                </div>
+                <img src="{{ asset('images/logo.png') }}" alt="Logo Priangan Kilat Express"
+                     class="mx-auto mb-4 h-12 w-20 object-contain">
                 <h3 class="text-2xl font-bold text-[#0A3656]">Priangan Kilat Express</h3>
                 <p class="mt-3 text-sm text-slate-600 leading-relaxed max-w-2xl mx-auto">
                     Menyediakan layanan pengiriman paket terpadu untuk wilayah Priangan dan sekitarnya. Didukung oleh kurir profesional dan sistem pemantauan terintegrasi yang menjamin paket Anda tiba dengan cepat, tepat, dan aman.

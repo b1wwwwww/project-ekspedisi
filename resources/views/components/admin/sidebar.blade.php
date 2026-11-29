@@ -2,9 +2,8 @@
 
     {{-- Logo --}}
     <div class="mb-8 flex items-center gap-3 px-2">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2F546F] text-xl font-bold text-white">
-            ⚡
-        </div>
+        <img src="{{ asset('images/logo.png') }}" alt="Logo Priangan Kilat Express"
+             class="h-10 w-16 shrink-0 object-contain">
 
         <div>
             <h1 class="text-sm font-extrabold tracking-wide">

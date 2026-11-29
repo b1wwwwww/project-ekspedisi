@@ -1,7 +1,8 @@
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-sm">
     <nav class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <div class="flex items-center gap-3">
-            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0A3656] text-sm font-bold text-white">⚡</div>
+            <img src="{{ asset('images/logo.png') }}" alt="Logo Priangan Kilat Express"
+                 class="h-9 w-14 shrink-0 object-contain">
 
             <div class="hidden sm:block">
                 <p class="text-sm font-extrabold tracking-wide text-[#0A3656]">PRIANGAN KILAT</p>
