@@ -30,9 +30,18 @@ class PelacakanResiController extends Controller
                 ->first();
 
             if ($paket) {
-                // Menyamarkan nomor telepon: 7 digit pertama tampil, sisanya disamarkan
+                // Menjaga privasi dengan menyembunyikan 3 digit depan dan 3 digit belakang.
                 $telepon = $paket->penerima_telepon ?? '';
-                $teleponSamar = substr($telepon, 0, 7) . str_repeat('*', max(0, strlen($telepon) - 7));
+                $panjangTelepon = strlen($telepon);
+
+                if ($panjangTelepon <= 6) {
+                    $teleponSamar = str_repeat('*', $panjangTelepon);
+                } else {
+                    $digitTengah = substr($telepon, 3, $panjangTelepon - 6);
+                    $teleponSamar = '***'
+                        . $digitTengah
+                        . '***';
+                }
             }
         }
 

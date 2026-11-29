@@ -57,7 +57,8 @@ class PelacakanResiTest extends TestCase
             ->assertSee('Paket tiba di Hub Bandung Raya.')
             ->assertDontSee('Admin Operasional')
             ->assertDontSee('Jalan Rahasia Nomor 1')
-            ->assertDontSee('081298765432');
+            ->assertDontSee('081298765432')
+            ->assertSee('***298765***');
     }
 
     public function test_guest_sees_a_message_when_tracking_number_is_not_found(): void
