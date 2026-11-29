@@ -136,7 +136,7 @@ Pastikan `android:usesCleartextTraffic="true"` tetap aktif pada manifest Android
 ## 7. Keputusan Anda
 - Format normalisasi nomor telepon (lihat `app/Services/TeleponNormalizer.php`)
 - Penanganan baris CSV yang tidak bisa diproses (dilewati + dilaporkan, lihat `app/Services/Import/`)
-- Penyamaran nomor telepon di cek resi (7 digit pertama + sisanya disamarkan)
+- Nomor telepon pada cek resi disamarkan di server: 3 digit depan dan 3 digit belakang disembunyikan, sedangkan bagian tengah ditampilkan. Contoh: `081298765432` menjadi `***298765***`.
 - Pelanggan generik untuk paket demo (tidak ada data pengirim di `seed_paket_dikirim.csv`)
 - **Zona tidak dikenali saat impor CSV paket historis:** jika Pusat Wilayah tidak mengenali kota tujuan saat proses impor `paket_historis.csv`, baris tersebut dilewati dan dicatat di ringkasan hasil impor (bukan diisi zona manual otomatis). Ini berbeda dari alur input paket manual, yang langsung meminta Admin memilih zona manual saat itu juga, karena saat impor CSV berjalan, tidak ada Admin yang bisa diminta mengambil keputusan untuk tiap baris secara langsung. Baris yang dilewati bisa diperiksa dan diinput ulang manual oleh Admin melalui form input paket biasa, yang sudah mendukung pilihan zona manual.
 - **Alamat server APK diisi manual saat runtime** (disimpan di perangkat), bukan di-hardcode saat build. Di aplikasi produksi nyata, alamat server biasanya memakai domain tetap; pendekatan runtime ini dipilih khusus karena jaringan saat wawancara UKK tidak diketahui di muka, sehingga satu file APK yang sama (sesuai yang dikumpulkan di /apk) tetap bisa dipakai di jaringan manapun tanpa build ulang.
@@ -173,9 +173,7 @@ Pastikan `android:usesCleartextTraffic="true"` tetap aktif pada manifest Android
 ## 9. Belum selesai / keterbatasan
 Seluruh 14 butir penerimaan wajib sudah berjalan dan diuji sesuai langkah di atas. Kelima fitur opsional (O1–O5) belum dikerjakan pada versi ini.
 
-ERD (docs/erd/ERD-Ekspedisi.png) belum mencantumkan kolom kode_zona di tabel zona_tarif dan tabel urutan_resi, karena keduanya ditambahkan setelah ERD awal digambar (untuk kebutuhan pencocokan zona dari API Pusat Wilayah dan penomoran resi harian). Fungsinya sudah berjalan di kode, hanya gambar ERD yang belum disinkronkan ulang.
-
-ERD juga belum mencantumkan tabel `personal_access_tokens` dari migrasi `database/migrations/2026_11_20_170329_create_personal_access_tokens_table.php`. Tabel ini digunakan Laravel Sanctum untuk menyimpan token autentikasi API APK Kurir dan dibuat saat menjalankan `php artisan migrate`.
+ERD saat ini berada di `docs/erd/ERD-Ekspedisi.png`. Perubahan database yang tidak digambarkan pada versi ERD lama adalah kolom `kode_zona` pada tabel `zona_tarif`, tabel `urutan_resi`, dan tabel `personal_access_tokens`. Tabel `urutan_resi` mendukung penomoran resi reset harian, sedangkan `personal_access_tokens` menyimpan token autentikasi APK Laravel Sanctum.
 
 ## 10. Referensi dan Bantuan
 
