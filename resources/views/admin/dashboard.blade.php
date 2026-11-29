@@ -173,9 +173,12 @@
                     <p class="mt-1 text-sm text-slate-500">
                         Maksimal 20 paket per kurir.
                     </p>
+                    <a href="{{ route('admin.kurir.index') }}" class="mt-2 inline-block text-xs font-semibold text-[#1D70A2] hover:underline">
+                        Lihat semua kurir
+                    </a>
                 </div>
 
-                <div class="space-y-5">
+                <div class="max-h-[310px] space-y-5 overflow-y-auto pr-1">
 
                     @forelse ($kapasitasKurir as $kurir)
 

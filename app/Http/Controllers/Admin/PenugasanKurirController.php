@@ -40,9 +40,10 @@ class PenugasanKurirController extends Controller
             });
         }
 
-        $paket = $query->orderBy('tanggal_masuk', 'asc')->get();
+        // Batasi paket agar tabel tidak terlalu panjang dalam satu halaman.
+        $paket = $query->orderBy('tanggal_masuk', 'asc')->paginate(10)->withQueryString();
 
-        // Mengambil seluruh kurir aktif dan menghitung paket yang sedang dikirim.
+        // Hanya tampilkan kurir aktif yang masih memiliki ruang kapasitas.
         $kurir = Kurir::with('pengguna')
             ->where('aktif', true)
             ->withCount([
@@ -50,7 +51,10 @@ class PenugasanKurirController extends Controller
                     $query->where('status', 'Dikirim');
                 }
             ])
-            ->get();
+            ->having('paket_dikirim_count', '<', 20)
+            ->orderBy('kode_kurir')
+            ->paginate(10, ['*'], 'kurir_page')
+            ->withQueryString();
 
         return view('penugasan-kurir.index', compact(
             'paket',

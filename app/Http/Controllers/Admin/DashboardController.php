@@ -55,6 +55,7 @@ class DashboardController extends Controller
 
 
         // Kapasitas Kurir
+        // Dashboard hanya menampilkan ringkasan lima kurir agar tidak memanjang.
         $kapasitasKurir = Kurir::with('pengguna')
             ->where('aktif', true)
             ->withCount([
@@ -62,6 +63,8 @@ class DashboardController extends Controller
                     $query->where('status', 'Dikirim');
                 }
             ])
+            ->orderBy('kode_kurir')
+            ->limit(5)
             ->get();
 
         $codBelumDisetor = Paket::where('status', 'Terkirim')

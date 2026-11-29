@@ -173,7 +173,8 @@
                 </div>
 
                 <div class="mt-5 border-t border-slate-100 pt-4">
-                    <p class="text-sm text-slate-500">
+                    {{ $paket->links() }}
+                    <p class="mt-4 text-sm text-slate-500">
                         Paket dipilih:
                         <span id="penugasan-selected-count"
                                 class="font-bold text-[#0A3656]">
@@ -199,8 +200,8 @@
                     </p>
                 </div>
 
-                {{-- Daftar Kurir --}}
-                <div id="penugasan-kurir-list" class="space-y-3">
+                {{-- Daftar Kurir dibatasi agar tombol penugasan tetap tidak turun terlalu jauh. --}}
+                <div id="penugasan-kurir-list" class="max-h-[430px] space-y-3 overflow-y-auto pr-1">
                 @forelse ($kurir as $item)
 
                     @php
@@ -287,7 +288,8 @@
             </div>
 
                 <div class="mt-5 border-t border-slate-100 pt-4">
-                    <p class="text-sm text-slate-500">
+                    {{ $kurir->links() }}
+                    <p class="mt-4 text-sm text-slate-500">
                         Kurir dipilih:
                         <span id="penugasan-kurir-terpilih"
                                 class="font-semibold text-[#0A3656]">
